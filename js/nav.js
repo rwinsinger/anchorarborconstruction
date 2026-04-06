@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  // --- Auto copyright year ---
+  var yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
   const header    = document.getElementById('site-header');
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobile-nav');
