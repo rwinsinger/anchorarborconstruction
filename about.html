@@ -69,27 +69,6 @@
     .value-card h4 { color: var(--amber); margin-bottom: 0.5rem; }
     .value-card p  { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
 
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
-    .team-card {
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      background: var(--white);
-    }
-    .team-card-img {
-      height: 280px;
-      background: var(--navy);
-      background-size: cover;
-      background-position: center top;
-    }
-    .team-card-body { padding: 1.5rem; }
-    .team-card-body h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 0.2rem; }
-    .team-role { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem; }
-    .team-card-body p { font-size: 0.9rem; }
 
     .certs-strip {
       background: var(--off-white);
@@ -117,11 +96,9 @@
     @media (max-width: 900px) {
       .story-grid  { grid-template-columns: 1fr; }
       .values-grid { grid-template-columns: repeat(2, 1fr); }
-      .team-grid   { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
       .values-grid { grid-template-columns: 1fr; }
-      .team-grid   { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -236,46 +213,6 @@
     </div>
   </section>
 
-  <!-- ===== TEAM ===== -->
-  <section class="section section-white">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label">The Crew</span>
-        <h2 class="section-title">Meet the Team</h2>
-        <div class="divider divider-center"></div>
-      </div>
-      <div class="team-grid" style="margin-top:2.5rem;">
-
-        <div class="team-card">
-          <div class="team-card-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80');"></div>
-          <div class="team-card-body">
-            <h3>Luke Winsinger</h3>
-            <div class="team-role">Founder &amp; Owner</div>
-            <p>Luke has been in the trades his entire career. He started Anchor &amp; Arbor with a vision for quality waterfront construction rooted in Citrus County — and that same standard drives everything we do today.</p>
-          </div>
-        </div>
-
-        <div class="team-card">
-          <div class="team-card-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80');"></div>
-          <div class="team-card-body">
-            <h3>Maria Santos</h3>
-            <div class="team-role">Project Manager</div>
-            <p>Maria keeps every project on schedule and on budget. Her background in civil engineering and client relations makes her the backbone of every job we run.</p>
-          </div>
-        </div>
-
-        <div class="team-card">
-          <div class="team-card-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80');"></div>
-          <div class="team-card-body">
-            <h3>Kyle Drummond</h3>
-            <div class="team-role">Lead Carpenter &amp; Dock Specialist</div>
-            <p>Kyle has 15 years of dock and deck experience and a reputation for precision framing. If it's going over water, Kyle's the one you want overseeing it.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
 
   <!-- ===== CERTIFICATIONS ===== -->
   <div class="certs-strip">
