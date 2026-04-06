@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Photos — Anchor &amp; Arbor Construction</title>
+  <meta name="description" content="Browse our project photo gallery — custom decks, docks, concrete work, sea walls, and demolition projects by Anchor &amp; Arbor Construction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <style>
+    /* Filter Tabs */
+    .filter-bar {
+      background: var(--off-white);
+      padding: 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.4rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 2px solid var(--navy);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .filter-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--white);
+    }
+
+    /* Gallery Grid */
+    .gallery-section { padding: 3rem 1.5rem 5rem; background: var(--white); }
+    .gallery-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      columns: 3;
+      column-gap: 1rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.03);
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,43,60,0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      padding: 1rem;
+      text-align: center;
+    }
+    .gallery-overlay-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .gallery-overlay-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .gallery-category-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: var(--amber);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #lb-img {
+      max-width: 88vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    #lb-caption {
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .lb-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .lb-btn:hover { background: var(--amber); border-color: var(--amber); }
+    #lb-prev { left: 2rem; }
+    #lb-next { right: 2rem; }
+    #lb-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    #lb-close:hover { background: #cc2200; border-color: #cc2200; }
+
+    @media (max-width: 900px) {
+      .gallery-grid { columns: 2; }
+      .lb-btn { width: 44px; height: 44px; font-size: 1.1rem; }
+      #lb-prev { left: 0.75rem; }
+      #lb-next { right: 0.75rem; }
+    }
+    @media (max-width: 540px) {
+      .gallery-grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" class="page-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Anchor &amp; Arbor Construction — Home">
+        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+          <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+          <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6 Q22 3 24 6 Q22 8 20 6Z" fill="#4A7C59"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Anchor &amp; Arbor</span>
+          <span class="logo-sub">Construction</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="photos.html">Photos</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="service-area.html">Service Area</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="service-area.html">Service Area</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav-cta">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero hero-inner" aria-label="Photos hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1400&q=80');"></div>
+    <div class="hero-content hero-inner">
+      <span class="section-label">Our Work Speaks for Itself</span>
+      <h1>Project Gallery</h1>
+      <p>Real projects. Real craftsmanship. Browse our portfolio of completed work across every service we offer.</p>
+    </div>
+  </section>
+
+  <!-- ===== FILTER BAR ===== -->
+  <div class="filter-bar" role="navigation" aria-label="Filter gallery by category">
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="decks">Decks</button>
+      <button class="filter-btn" data-filter="docks">Docks</button>
+      <button class="filter-btn" data-filter="concrete">Concrete</button>
+      <button class="filter-btn" data-filter="seawalls">Sea Walls</button>
+      <button class="filter-btn" data-filter="demolition">Demolition</button>
+    </div>
+  </div>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery-section">
+    <div class="gallery-grid">
+
+      <div class="gallery-item" data-category="decks" role="button" tabindex="0" aria-label="View deck project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1600566752229-250ed79470f8?w=700&q=80" alt="Large lakefront composite deck" data-caption="Lakefront Multi-Level Composite Deck — Lake County" />
+        <span class="gallery-category-tag">Deck</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="docks" role="button" tabindex="0" aria-label="View dock project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1545579133-99bb5ad189be?w=700&q=80" alt="Floating residential dock with boat lift" data-caption="Floating Dock with Boat Lift — Bay County" />
+        <span class="gallery-category-tag">Dock</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="concrete" role="button" tabindex="0" aria-label="View concrete project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Stamped concrete patio" data-caption="Stamped Concrete Patio &amp; Pool Surround — River County" />
+        <span class="gallery-category-tag">Concrete</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="decks" role="button" tabindex="0" aria-label="View deck project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=700&q=80" alt="Cedar deck with cable railings" data-caption="Cedar Deck with Cable Railings &amp; Pergola — Lake County" />
+        <span class="gallery-category-tag">Deck</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="seawalls" role="button" tabindex="0" aria-label="View sea wall project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80" alt="Vinyl sheet pile sea wall" data-caption="Vinyl Sheet Pile Sea Wall Installation — Bay County" />
+        <span class="gallery-category-tag">Sea Wall</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="demolition" role="button" tabindex="0" aria-label="View demolition project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=700&q=80" alt="Commercial building demolition" data-caption="Commercial Building Demolition &amp; Site Clearance — River County" />
+        <span class="gallery-category-tag">Demolition</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="docks" role="button" tabindex="0" aria-label="View dock project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" alt="Commercial marina dock" data-caption="Commercial Marina Dock Expansion — Bay County" />
+        <span class="gallery-category-tag">Dock</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="concrete" role="button" tabindex="0" aria-label="View concrete project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Concrete driveway and apron" data-caption="Residential Driveway &amp; Apron — Lake County" />
+        <span class="gallery-category-tag">Concrete</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="decks" role="button" tabindex="0" aria-label="View deck project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=80" alt="Wraparound deck on waterfront home" data-caption="Wraparound Deck — Waterfront Residence, Bay County" />
+        <span class="gallery-category-tag">Deck</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="seawalls" role="button" tabindex="0" aria-label="View sea wall project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=700&q=80" alt="Riprap shoreline stabilization" data-caption="Riprap Shoreline Stabilization — River County" />
+        <span class="gallery-category-tag">Sea Wall</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="docks" role="button" tabindex="0" aria-label="View dock project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=700&q=80" alt="Covered boat slip and dock" data-caption="Covered Slip &amp; Boat Lift Installation — Lake County" />
+        <span class="gallery-category-tag">Dock</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+      <div class="gallery-item" data-category="demolition" role="button" tabindex="0" aria-label="View demolition project photo">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" alt="Interior demolition and gut-out" data-caption="Interior Gut-Out — Commercial Renovation, River County" />
+        <span class="gallery-category-tag">Demolition</span>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div><div class="gallery-overlay-label">View Photo</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button id="lb-close" aria-label="Close image viewer">✕</button>
+    <button class="lb-btn" id="lb-prev" aria-label="Previous image">‹</button>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-caption"></p>
+    </div>
+    <button class="lb-btn" id="lb-next" aria-label="Next image">›</button>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <section style="background:var(--navy-dark); padding:4.5rem 1.5rem; text-align:center;">
+    <span class="section-label">Like What You See?</span>
+    <h2 style="color:var(--white); margin-bottom:1rem;">Let's Build Your Project</h2>
+    <p style="color:rgba(255,255,255,0.75); max-width:480px; margin:0 auto 2rem;">Every project in this gallery started with a free consultation. Yours can too.</p>
+    <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo logo" aria-label="Home">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+            <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+            <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text" style="margin-left:0.6rem;">
+            <span class="logo-name" style="font-size:1rem;">Anchor &amp; Arbor</span>
+            <span class="logo-sub">Construction</span>
+          </div>
+        </a>
+        <p style="margin-top:1rem;">Built tough. Built to last. Serving the region with quality craftsmanship since 2004.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="photos.html">Photos</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#decks">Decks</a></li>
+          <li><a href="services.html#docks">Docks</a></li>
+          <li><a href="services.html#concrete">Concrete Work</a></li>
+          <li><a href="services.html#seawalls">Sea Walls</a></li>
+          <li><a href="services.html#demolition">Demolition</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><span class="icon">📞</span> (555) 867-5309</p>
+        <p><span class="icon">✉️</span> info@anchorarborconstruction.com</p>
+        <p><span class="icon">📍</span> 142 Shoreline Drive, Lakeside, FL 32400</p>
+        <p><span class="icon">🕐</span> Mon–Fri: 7am–5pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Anchor &amp; Arbor Construction. All rights reserved.</span>
+      <span><a href="service-area.html">Service Area</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Anchor &amp; Arbor Construction</title>
+  <meta name="description" content="Anchor &amp; Arbor Construction offers custom decks, dock construction, concrete work, sea walls, demolition, and general construction services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <style>
+    .service-section {
+      padding: 5rem 1.5rem;
+    }
+    .service-section:nth-child(even) {
+      background: var(--off-white);
+    }
+    .service-layout {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .service-section:nth-child(even) .service-layout {
+      direction: rtl;
+    }
+    .service-section:nth-child(even) .service-layout > * {
+      direction: ltr;
+    }
+    .service-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .service-img img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    .service-content h2 { color: var(--navy); margin-bottom: 0.75rem; }
+    .service-content p  { margin-bottom: 1rem; }
+    .service-list {
+      margin: 1.25rem 0 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .service-list li {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .services-nav {
+      background: var(--navy);
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 68px;
+      z-index: 100;
+      border-bottom: 2px solid var(--amber);
+    }
+    .services-nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .services-nav a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .services-nav a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 900px) {
+      .service-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .service-section:nth-child(even) .service-layout { direction: ltr; }
+      .service-img img { height: 280px; }
+    }
+    @media (max-width: 600px) {
+      .service-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" class="page-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Anchor &amp; Arbor Construction — Home">
+        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+          <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+          <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6 Q22 3 24 6 Q22 8 20 6Z" fill="#4A7C59"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Anchor &amp; Arbor</span>
+          <span class="logo-sub">Construction</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="photos.html">Photos</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="service-area.html">Service Area</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="service-area.html">Service Area</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav-cta">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero hero-inner" aria-label="Services hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1504309092620-4d0ec726efa4?w=1400&q=80');"></div>
+    <div class="hero-content hero-inner">
+      <span class="section-label">Full-Service Construction</span>
+      <h1>What We Do Best</h1>
+      <p>From waterfront docks to concrete driveways — we build it right, the first time.</p>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES QUICK NAV ===== -->
+  <nav class="services-nav" aria-label="Jump to service">
+    <div class="services-nav-inner">
+      <a href="#decks">Decks</a>
+      <a href="#docks">Docks</a>
+      <a href="#concrete">Concrete</a>
+      <a href="#seawalls">Sea Walls</a>
+      <a href="#demolition">Demolition</a>
+      <a href="#general">General Construction</a>
+    </div>
+  </nav>
+
+  <!-- ===== DECKS ===== -->
+  <section class="service-section" id="decks">
+    <div class="service-layout">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1600566752229-250ed79470f8?w=800&q=80" alt="Custom wood deck construction" />
+      </div>
+      <div class="service-content">
+        <span class="section-label">Outdoor Living</span>
+        <h2>Deck Construction</h2>
+        <div class="divider"></div>
+        <p>Your deck is an extension of your home — and we build it to last decades, not just seasons. We work with pressure-treated lumber, cedar, hardwoods, and premium composite materials like Trex and TimberTech to give you the look and durability you want.</p>
+        <p>Whether it's a simple ground-level deck or a sprawling multi-level structure with built-in seating, lighting, and a pergola, we design and build it to fit your property and your lifestyle.</p>
+        <ul class="service-list">
+          <li>Custom wood &amp; composite decks</li>
+          <li>Multi-level &amp; wraparound designs</li>
+          <li>Built-in benches &amp; planters</li>
+          <li>Cable &amp; traditional railings</li>
+          <li>Deck lighting integration</li>
+          <li>Pergolas &amp; shade structures</li>
+          <li>Deck restoration &amp; replacement</li>
+          <li>ADA-compliant ramp access</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Get a Deck Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOCKS ===== -->
+  <section class="service-section" id="docks">
+    <div class="service-layout">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1545579133-99bb5ad189be?w=800&q=80" alt="Residential dock on lake" />
+      </div>
+      <div class="service-content">
+        <span class="section-label">Waterfront Access</span>
+        <h2>Dock Construction</h2>
+        <div class="divider"></div>
+        <p>We've built hundreds of docks across lakes, rivers, and coastal waterways. Every dock we build is engineered for the specific conditions of your site — water depth, bottom composition, wave action, and your intended use all factor into the design.</p>
+        <p>From simple fishing platforms to full-service boat docks with lifts, fuel docks, and covered slips — we handle permitting coordination and build to meet all applicable codes.</p>
+        <ul class="service-list">
+          <li>Fixed &amp; floating dock systems</li>
+          <li>Residential &amp; commercial docks</li>
+          <li>Boat lifts &amp; PWC lifts</li>
+          <li>Covered slips &amp; boat houses</li>
+          <li>Fish cleaning stations</li>
+          <li>Gangways &amp; access ramps</li>
+          <li>Dock lighting &amp; electrical</li>
+          <li>Permit coordination</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Get a Dock Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONCRETE ===== -->
+  <section class="service-section" id="concrete">
+    <div class="service-layout">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Concrete flatwork being poured" />
+      </div>
+      <div class="service-content">
+        <span class="section-label">Solid Foundations</span>
+        <h2>Concrete Work</h2>
+        <div class="divider"></div>
+        <p>Good concrete work starts with proper prep — subgrade compaction, correct mix design, and experienced finishers. We've been pouring concrete for 20 years and we know how to do it right in Florida's challenging conditions.</p>
+        <p>From functional driveways to decorative stamped patios to structural slabs, our concrete work is clean, properly reinforced, and built to handle heavy use for years without cracking.</p>
+        <ul class="service-list">
+          <li>Driveways &amp; parking areas</li>
+          <li>Patios &amp; pool surrounds</li>
+          <li>Foundations &amp; slabs</li>
+          <li>Walkways &amp; sidewalks</li>
+          <li>Stamped &amp; decorative concrete</li>
+          <li>Exposed aggregate finishes</li>
+          <li>Concrete curbing</li>
+          <li>Flatwork &amp; grading</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Get a Concrete Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEA WALLS ===== -->
+  <section class="service-section" id="seawalls">
+    <div class="service-layout">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="Sea wall along waterfront" />
+      </div>
+      <div class="service-content">
+        <span class="section-label">Shoreline Protection</span>
+        <h2>Sea Walls</h2>
+        <div class="divider"></div>
+        <p>Erosion doesn't wait — and a failing sea wall can cost you far more than just the wall itself. We assess your shoreline, design the right solution for your soil conditions and water exposure, and install walls that hold for decades.</p>
+        <p>We work with vinyl sheet piling, concrete panel systems, riprap, and natural shoreline stabilization methods depending on what your site needs and what your local permitting requires.</p>
+        <ul class="service-list">
+          <li>Vinyl sheet pile sea walls</li>
+          <li>Concrete panel systems</li>
+          <li>Riprap &amp; rock revetment</li>
+          <li>Natural shoreline stabilization</li>
+          <li>Retaining walls</li>
+          <li>Erosion control systems</li>
+          <li>Sea wall repair &amp; cap replacement</li>
+          <li>Permit coordination</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Get a Sea Wall Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMOLITION ===== -->
+  <section class="service-section" id="demolition">
+    <div class="service-layout">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=800&q=80" alt="Commercial demolition in progress" />
+      </div>
+      <div class="service-content">
+        <span class="section-label">Clear the Way</span>
+        <h2>Demolition</h2>
+        <div class="divider"></div>
+        <p>Whether you need a clean sweep or a careful selective demo, we bring the equipment and the expertise to get it done safely and on schedule. We handle everything from small residential interior gut-outs to full commercial building teardowns.</p>
+        <p>All debris removal and disposal is included — we leave the site clean, graded, and ready for the next phase of your project.</p>
+        <ul class="service-list">
+          <li>Full building demolition</li>
+          <li>Commercial teardowns</li>
+          <li>Residential interior gut-outs</li>
+          <li>Selective structural demo</li>
+          <li>Deck &amp; dock removal</li>
+          <li>Concrete breaking &amp; removal</li>
+          <li>Debris hauling &amp; disposal</li>
+          <li>Site grading &amp; cleanup</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Get a Demo Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GENERAL CONSTRUCTION ===== -->
+  <section class="service-section" id="general">
+    <div class="service-layout">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="General construction framing" />
+      </div>
+      <div class="service-content">
+        <span class="section-label">Full Capability</span>
+        <h2>General Construction</h2>
+        <div class="divider"></div>
+        <p>Not every project fits neatly into a category — and that's where our general construction capability shines. We self-perform a wide range of structural and site work that larger GCs would subcontract out, which means better quality control and more competitive pricing for you.</p>
+        <p>If you've got a project that needs a skilled crew with versatile capabilities, we want to hear about it.</p>
+        <ul class="service-list">
+          <li>Room additions &amp; expansions</li>
+          <li>Structural framing</li>
+          <li>Site preparation &amp; grading</li>
+          <li>Retaining walls (masonry &amp; block)</li>
+          <li>Outdoor kitchens &amp; fire pits</li>
+          <li>Fencing &amp; gates</li>
+          <li>Carports &amp; utility structures</li>
+          <li>Storm damage repair</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Discuss Your Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="background:var(--navy-dark); padding:5rem 1.5rem; text-align:center;">
+    <div class="container">
+      <span class="section-label">Free Estimates</span>
+      <h2 style="color:var(--white); margin-bottom:1rem;">Not Sure What You Need?</h2>
+      <p style="color:rgba(255,255,255,0.75); max-width:520px; margin:0 auto 2rem;">We're happy to walk the site with you, assess what makes sense, and give you a clear, honest estimate — no pressure.</p>
+      <a href="contact.html" class="btn btn-primary">Schedule a Consultation</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo logo" aria-label="Home">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+            <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+            <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text" style="margin-left:0.6rem;">
+            <span class="logo-name" style="font-size:1rem;">Anchor &amp; Arbor</span>
+            <span class="logo-sub">Construction</span>
+          </div>
+        </a>
+        <p style="margin-top:1rem;">Built tough. Built to last. Serving the region with quality craftsmanship since 2004.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="photos.html">Photos</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#decks">Decks</a></li>
+          <li><a href="services.html#docks">Docks</a></li>
+          <li><a href="services.html#concrete">Concrete Work</a></li>
+          <li><a href="services.html#seawalls">Sea Walls</a></li>
+          <li><a href="services.html#demolition">Demolition</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><span class="icon">📞</span> (555) 867-5309</p>
+        <p><span class="icon">✉️</span> info@anchorarborconstruction.com</p>
+        <p><span class="icon">📍</span> 142 Shoreline Drive, Lakeside, FL 32400</p>
+        <p><span class="icon">🕐</span> Mon–Fri: 7am–5pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Anchor &amp; Arbor Construction. All rights reserved.</span>
+      <span><a href="service-area.html">Service Area</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

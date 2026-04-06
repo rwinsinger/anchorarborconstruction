@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor &amp; Arbor Construction — Decks, Docks, Concrete &amp; More</title>
+  <meta name="description" content="Anchor &amp; Arbor Construction specializes in custom decks, docks, concrete work, sea walls, and residential &amp; commercial demolition. Built to last." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <style>
+    /* Home-specific */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--amber);
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .service-icon svg { color: var(--amber); }
+    .service-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--navy); }
+    .service-card p  { font-size: 0.92rem; margin-bottom: 1rem; }
+    .service-card a  { font-size: 0.88rem; font-weight: 700; color: var(--amber); letter-spacing: 0.04em; }
+    .service-card a:hover { color: var(--amber-light); }
+
+    .stats-strip {
+      background: var(--amber);
+      padding: 2.5rem 1.5rem;
+    }
+    .stats-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      margin-top: 0.35rem;
+    }
+
+    .featured-project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 480px;
+    }
+    .featured-img {
+      background: var(--navy);
+      background-image: url('https://images.unsplash.com/photo-1600566752229-250ed79470f8?w=900&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .featured-content {
+      background: var(--navy);
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-content h2 { color: var(--white); margin-bottom: 1rem; }
+    .featured-content p  { color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; }
+
+    .testimonial-strip {
+      background: var(--off-white);
+      padding: var(--section-pad);
+    }
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: var(--amber);
+      opacity: 0.25;
+      position: absolute;
+      top: -0.5rem;
+      left: 1.25rem;
+      line-height: 1;
+    }
+    .testimonial-card blockquote {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--text-mid);
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+    .reviewer-name { font-weight: 700; color: var(--navy); font-size: 0.92rem; }
+    .reviewer-loc  { font-size: 0.82rem; color: var(--steel); }
+
+    .cta-banner {
+      background: var(--navy-dark);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+    .cta-banner h2 { color: var(--white); margin-bottom: 1rem; }
+    .cta-banner p  { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 2rem; }
+    .cta-banner-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-inner   { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-cards { grid-template-columns: 1fr; }
+      .featured-project  { grid-template-columns: 1fr; }
+      .featured-img      { min-height: 260px; }
+      .featured-content  { padding: 2.5rem 2rem; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-inner   { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Anchor &amp; Arbor Construction — Home">
+        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+          <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+          <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6 Q22 3 24 6 Q22 8 20 6Z" fill="#4A7C59"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Anchor &amp; Arbor</span>
+          <span class="logo-sub">Construction</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="photos.html">Photos</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="service-area.html">Service Area</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="service-area.html">Service Area</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav-cta">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=80');"></div>
+    <div class="hero-content">
+      <span class="section-label">Licensed &amp; Insured — Serving the Region Since 2004</span>
+      <h1>Built Tough.<br>Built to Last.</h1>
+      <p>Custom decks, docks, sea walls, concrete work, and demolition — crafted with precision and built for the long haul.</p>
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+        <a href="photos.html" class="btn btn-outline">View Our Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SNAPSHOT ===== -->
+  <section class="section section-white">
+    <div class="container">
+      <span class="section-label">What We Build</span>
+      <h2 class="section-title">Our Services</h2>
+      <div class="divider"></div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--amber)"><rect x="2" y="14" width="20" height="6" rx="1"/><path d="M6 14V8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><line x1="9" y1="7" x2="9" y2="14"/><line x1="15" y1="7" x2="15" y2="14"/></svg>
+          </div>
+          <h3>Deck Construction</h3>
+          <p>Custom wood and composite decks designed to maximize your outdoor living space. Multi-level, with built-in seating and railings.</p>
+          <a href="services.html#decks">Learn More →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--amber)"><path d="M3 17h18M7 17V9m5 8V9m5 8V9M3 9h18M7 5h10l2 4H5L7 5z"/></svg>
+          </div>
+          <h3>Dock Construction</h3>
+          <p>Fixed and floating docks built for residential and commercial use. Boat lifts, fish cleaning stations, and custom access ramps.</p>
+          <a href="services.html#docks">Learn More →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--amber)"><rect x="3" y="16" width="18" height="4" rx="1"/><path d="M7 16V8h10v8"/><path d="M5 8h14"/></svg>
+          </div>
+          <h3>Concrete Work</h3>
+          <p>Driveways, patios, foundations, and decorative stamped concrete. We pour it right the first time — no shortcuts.</p>
+          <a href="services.html#concrete">Learn More →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--amber)"><path d="M3 19h18M5 19V10l7-7 7 7v9"/></svg>
+          </div>
+          <h3>Sea Walls</h3>
+          <p>Shoreline stabilization and erosion control. We design and install durable sea walls that protect your property for decades.</p>
+          <a href="services.html#seawalls">Learn More →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--amber)"><path d="M3 6h18M3 12h18M8 18h8M5 6l2 12M19 6l-2 12"/></svg>
+          </div>
+          <h3>Demolition</h3>
+          <p>Residential and commercial demolition done safely and efficiently. Interior gut-outs, full teardowns, and complete debris removal.</p>
+          <a href="services.html#demolition">Learn More →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--amber)"><path d="M3 21V8l9-5 9 5v13"/><rect x="9" y="14" width="6" height="7"/></svg>
+          </div>
+          <h3>General Construction</h3>
+          <p>Structural additions, site preparation, retaining walls, and more. One crew, full capability — from ground break to finish.</p>
+          <a href="services.html#general">Learn More →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS STRIP ===== -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Years in Business</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Licensed &amp; Insured</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURED PROJECT ===== -->
+  <div class="featured-project">
+    <div class="featured-img" role="img" aria-label="Featured deck project over water"></div>
+    <div class="featured-content">
+      <span class="section-label">Featured Project</span>
+      <h2>Lakefront Multi-Level Deck &amp; Dock</h2>
+      <p>A complete waterfront transformation — 1,200 sq ft of composite decking with integrated lighting, a floating dock with boat lift, and a concrete seating wall. Completed in six weeks, built to last a lifetime.</p>
+      <a href="photos.html" class="btn btn-primary">See More Projects</a>
+    </div>
+  </div>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonial-strip">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">What Clients Say</span>
+        <h2 class="section-title">Built on Trust</h2>
+        <div class="divider divider-center"></div>
+      </div>
+      <div class="testimonial-cards">
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Anchor &amp; Arbor built our dock and deck at the same time. The crew was professional, on schedule, and the quality is outstanding. It's been three years and everything still looks brand new."</blockquote>
+          <div class="reviewer-name">Mike &amp; Sharon T.</div>
+          <div class="reviewer-loc">Lakefront Deck &amp; Dock — Lake County</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"They demolished our old building and poured the new concrete slab in a week. Competitive price, zero surprises, and they cleaned up every day. Will absolutely hire again."</blockquote>
+          <div class="reviewer-name">Dave R.</div>
+          <div class="reviewer-loc">Commercial Demolition &amp; Concrete — River County</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Our sea wall was failing and we were terrified about erosion. They came out fast, gave us a fair quote, and the new wall is solid as a rock. Couldn't recommend them more highly."</blockquote>
+          <div class="reviewer-name">Patricia K.</div>
+          <div class="reviewer-loc">Sea Wall Repair — Bay County</div>
+        </div>
+
+      </div>
+      <div class="text-center" style="margin-top:2.5rem;">
+        <a href="reviews.html" class="btn btn-dark">Read All Reviews</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner">
+    <span class="section-label">Ready to Start?</span>
+    <h2>Let's Build Something Together</h2>
+    <p>Free estimates on all projects. No pressure, just honest pricing and quality you can count on.</p>
+    <div class="cta-banner-btns">
+      <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      <a href="service-area.html" class="btn btn-outline">Check Our Service Area</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo logo" aria-label="Home">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+            <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+            <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text" style="margin-left:0.6rem;">
+            <span class="logo-name" style="font-size:1rem;">Anchor &amp; Arbor</span>
+            <span class="logo-sub">Construction</span>
+          </div>
+        </a>
+        <p style="margin-top:1rem;">Built tough. Built to last. Serving the region with quality craftsmanship since 2004.</p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="photos.html">Photos</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#decks">Decks</a></li>
+          <li><a href="services.html#docks">Docks</a></li>
+          <li><a href="services.html#concrete">Concrete Work</a></li>
+          <li><a href="services.html#seawalls">Sea Walls</a></li>
+          <li><a href="services.html#demolition">Demolition</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><span class="icon">📞</span> (555) 867-5309</p>
+        <p><span class="icon">✉️</span> info@anchorarborconstruction.com</p>
+        <p><span class="icon">📍</span> 142 Shoreline Drive,<br>Lakeside, FL 32400</p>
+        <p><span class="icon">🕐</span> Mon–Fri: 7am–5pm</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2024 Anchor &amp; Arbor Construction. All rights reserved.</span>
+      <span><a href="service-area.html">Service Area</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

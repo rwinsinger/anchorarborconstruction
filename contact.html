@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Anchor &amp; Arbor Construction</title>
+  <meta name="description" content="Contact Anchor &amp; Arbor Construction for a free estimate on your deck, dock, concrete, sea wall, or demolition project. We respond within 1 business day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem;
+    }
+    .contact-form-wrap h2 { color: var(--navy); margin-bottom: 0.25rem; }
+    .form-subtitle { font-size: 0.92rem; color: var(--steel); margin-bottom: 2rem; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--off-white);
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      transition: border-color var(--transition), background var(--transition);
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--amber);
+      background: var(--white);
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A8B99' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--steel);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Form success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h3 { color: var(--navy); margin-bottom: 0.5rem; }
+
+    /* Info panel */
+    .contact-info h3 { color: var(--navy); margin-bottom: 1.5rem; }
+
+    .info-block {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .info-block h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); margin-bottom: 0.25rem; }
+    .info-block p  { font-size: 0.95rem; color: var(--text-mid); line-height: 1.6; margin: 0; }
+    .info-block a  { color: var(--navy); font-weight: 600; }
+    .info-block a:hover { color: var(--amber); }
+
+    .hours-grid {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--text-mid); }
+    .hours-time { font-weight: 600; color: var(--navy); }
+    .hours-time.closed { color: var(--steel); font-weight: 400; }
+
+    .response-badge {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .response-badge strong { color: var(--amber); }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" class="page-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Anchor &amp; Arbor Construction — Home">
+        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+          <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+          <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6 Q22 3 24 6 Q22 8 20 6Z" fill="#4A7C59"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Anchor &amp; Arbor</span>
+          <span class="logo-sub">Construction</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="photos.html">Photos</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="service-area.html">Service Area</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="service-area.html">Service Area</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav-cta">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero hero-inner" aria-label="Contact hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=80');"></div>
+    <div class="hero-content hero-inner">
+      <span class="section-label">Free Estimates</span>
+      <h1>Let's Build Something Together</h1>
+      <p>Tell us about your project — we'll get back to you within one business day with a free, no-obligation estimate.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- FORM -->
+        <div class="contact-form-wrap">
+          <h2>Get a Free Quote</h2>
+          <p class="form-subtitle">Fill out the form below and we'll reach out to schedule a site visit.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name *</label>
+                <input type="text" id="fname" name="fname" placeholder="John" required autocomplete="given-name" />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" name="lname" placeholder="Smith" required autocomplete="family-name" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 867-5309" required autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@email.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="decks">Deck Construction</option>
+                <option value="docks">Dock Construction</option>
+                <option value="concrete">Concrete Work</option>
+                <option value="seawalls">Sea Wall</option>
+                <option value="demolition">Demolition</option>
+                <option value="general">General Construction</option>
+                <option value="multiple">Multiple Services</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="location">Project Location / City</label>
+              <input type="text" id="location" name="location" placeholder="e.g. Lakeside, Lake County" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Description *</label>
+              <textarea id="message" name="message" placeholder="Tell us a bit about your project — size, scope, timeline, any specific questions..." required></textarea>
+            </div>
+
+            <p class="form-note">* Required fields. We typically respond within 1 business day.</p>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:1rem; padding:1rem;">
+              Send My Request →
+            </button>
+          </form>
+
+          <div class="form-success" id="form-success">
+            <div class="success-icon">✅</div>
+            <h3>Message Received!</h3>
+            <p>Thanks for reaching out. We'll review your project details and get back to you within 1 business day.</p>
+          </div>
+        </div>
+
+        <!-- INFO PANEL -->
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+
+          <div class="info-block">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:5558675309">(555) 867-5309</a></p>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:info@anchorarborconstruction.com">info@anchorarborconstruction.com</a></p>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Office Address</h4>
+              <p>142 Shoreline Drive<br>Lakeside, FL 32400</p>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-icon">🗺️</div>
+            <div>
+              <h4>Service Area</h4>
+              <p>Lake, Bay &amp; River Counties and surrounding areas. <a href="service-area.html">View full service area →</a></p>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--amber); margin-bottom:0.75rem;">Business Hours</h4>
+            <div class="hours-grid">
+              <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">7:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">7:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">7:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">7:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">7:00 AM – 4:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time closed">By appointment</span></div>
+              <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time closed">Closed</span></div>
+            </div>
+          </div>
+
+          <div class="response-badge">
+            <span>⏱️</span>
+            <span>We typically respond within <strong>1 business day</strong></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo logo" aria-label="Home">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+            <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+            <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text" style="margin-left:0.6rem;">
+            <span class="logo-name" style="font-size:1rem;">Anchor &amp; Arbor</span>
+            <span class="logo-sub">Construction</span>
+          </div>
+        </a>
+        <p style="margin-top:1rem;">Built tough. Built to last. Serving the region with quality craftsmanship since 2004.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="photos.html">Photos</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#decks">Decks</a></li>
+          <li><a href="services.html#docks">Docks</a></li>
+          <li><a href="services.html#concrete">Concrete Work</a></li>
+          <li><a href="services.html#seawalls">Sea Walls</a></li>
+          <li><a href="services.html#demolition">Demolition</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><span class="icon">📞</span> (555) 867-5309</p>
+        <p><span class="icon">✉️</span> info@anchorarborconstruction.com</p>
+        <p><span class="icon">📍</span> 142 Shoreline Drive, Lakeside, FL 32400</p>
+        <p><span class="icon">🕐</span> Mon–Fri: 7am–5pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Anchor &amp; Arbor Construction. All rights reserved.</span>
+      <span><a href="service-area.html">Service Area</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script>
+    // Simple client-side form feedback (swap in a real form handler like Formspree/Netlify for production)
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this;
+      var success = document.getElementById('form-success');
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

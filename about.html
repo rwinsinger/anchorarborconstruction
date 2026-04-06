@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Anchor &amp; Arbor Construction</title>
+  <meta name="description" content="Learn about Anchor &amp; Arbor Construction — our story, our team, and our commitment to quality craftsmanship." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <style>
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .story-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .story-img img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+    .story-img-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: var(--amber);
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+    .story-img-badge span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .value-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .value-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .value-card h4 { color: var(--amber); margin-bottom: 0.5rem; }
+    .value-card p  { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .team-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+    .team-card-img {
+      height: 280px;
+      background: var(--navy);
+      background-size: cover;
+      background-position: center top;
+    }
+    .team-card-body { padding: 1.5rem; }
+    .team-card-body h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 0.2rem; }
+    .team-role { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem; }
+    .team-card-body p { font-size: 0.9rem; }
+
+    .certs-strip {
+      background: var(--off-white);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .cert-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .cert-badge {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      padding: 0.65rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 900px) {
+      .story-grid  { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid   { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" class="page-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Anchor &amp; Arbor Construction — Home">
+        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+          <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+          <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6 Q22 3 24 6 Q22 8 20 6Z" fill="#4A7C59"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Anchor &amp; Arbor</span>
+          <span class="logo-sub">Construction</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="photos.html">Photos</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="service-area.html">Service Area</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="service-area.html">Service Area</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav-cta">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero hero-inner" aria-label="About page hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80');"></div>
+    <div class="hero-content hero-inner">
+      <span class="section-label">Our Story</span>
+      <h1>The People Behind the Build</h1>
+      <p>Two decades of showing up, doing the work right, and standing behind every project we touch.</p>
+    </div>
+  </section>
+
+  <!-- ===== OUR STORY ===== -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Construction crew at work" />
+          <div class="story-img-badge">20+<span>Years of Excellence</span></div>
+        </div>
+        <div>
+          <span class="section-label">Since 2004</span>
+          <h2 class="section-title">Rooted in Community. Built on Reputation.</h2>
+          <div class="divider"></div>
+          <p>Anchor &amp; Arbor Construction was founded in 2004 by lifelong craftsman <strong>Jim Calloway</strong> with a single truck, a trailer full of tools, and a commitment to doing honest work at a fair price. What started as a one-man deck-building operation has grown into a full-service construction company with a crew of seasoned tradespeople.</p>
+          <p>The name says it all — the anchor represents strength, permanence, and waterfront expertise; the arbor represents growth, craftsmanship, and the living, organic nature of what we build. We work where land meets water, where backyards become escapes, and where structures need to stand up to the elements for generations.</p>
+          <p>We're not a high-volume outfit cranking out cookie-cutter work. Every project gets the same attention, the same materials, and the same crew accountability that built our reputation in the first place.</p>
+          <a href="contact.html" class="btn btn-primary" style="margin-top:0.75rem;">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUES ===== -->
+  <section class="section section-dark">
+    <div class="container text-center">
+      <span class="section-label">What Drives Us</span>
+      <h2 class="section-title text-white">Our Core Values</h2>
+      <div class="divider divider-center"></div>
+      <div class="values-grid" style="margin-top:2.5rem;">
+        <div class="value-card">
+          <div class="value-icon">🛡️</div>
+          <h4>Safety First</h4>
+          <p>Every job site runs by the book. Fully licensed, insured, and OSHA-compliant — always.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔨</div>
+          <h4>Craft Over Speed</h4>
+          <p>We take the time to do it right. No shortcuts, no cheap substitutes, no revisiting mistakes.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Honest Pricing</h4>
+          <p>You get a clear, detailed quote upfront. No hidden fees, no surprise invoices at the end.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <h4>Community Roots</h4>
+          <p>We live and work here. Our reputation is our most valuable asset — and we protect it every day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM ===== -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">The Crew</span>
+        <h2 class="section-title">Meet the Team</h2>
+        <div class="divider divider-center"></div>
+      </div>
+      <div class="team-grid" style="margin-top:2.5rem;">
+
+        <div class="team-card">
+          <div class="team-card-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80');"></div>
+          <div class="team-card-body">
+            <h3>Jim Calloway</h3>
+            <div class="team-role">Founder &amp; Owner</div>
+            <p>Jim has been swinging a hammer since he was 14. He started Anchor &amp; Arbor with a vision for quality waterfront construction that's still the foundation of everything we do.</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80');"></div>
+          <div class="team-card-body">
+            <h3>Maria Santos</h3>
+            <div class="team-role">Project Manager</div>
+            <p>Maria keeps every project on schedule and on budget. Her background in civil engineering and client relations makes her the backbone of every job we run.</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80');"></div>
+          <div class="team-card-body">
+            <h3>Kyle Drummond</h3>
+            <div class="team-role">Lead Carpenter &amp; Dock Specialist</div>
+            <p>Kyle has 15 years of dock and deck experience and a reputation for precision framing. If it's going over water, Kyle's the one you want overseeing it.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <div class="certs-strip">
+    <div class="container">
+      <span class="section-label">Credentials</span>
+      <h3>Licensed, Insured &amp; Certified</h3>
+      <div class="cert-badges">
+        <span class="cert-badge">State Licensed Contractor</span>
+        <span class="cert-badge">General Liability Insured</span>
+        <span class="cert-badge">Workers' Comp Coverage</span>
+        <span class="cert-badge">OSHA 30-Hour Certified</span>
+        <span class="cert-badge">BBB Accredited Business</span>
+        <span class="cert-badge">EPA Lead-Safe Certified</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-banner" style="background:var(--navy-dark); padding:4.5rem 1.5rem; text-align:center;">
+    <span class="section-label">Let's Talk</span>
+    <h2 style="color:var(--white); margin-bottom:1rem;">Ready to Start Your Project?</h2>
+    <p style="color:rgba(255,255,255,0.75); max-width:480px; margin:0 auto 2rem;">We'd love to hear about your project and give you a free, no-obligation estimate.</p>
+    <a href="contact.html" class="btn btn-primary">Contact Us Today</a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo logo" aria-label="Home">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+            <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+            <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text" style="margin-left:0.6rem;">
+            <span class="logo-name" style="font-size:1rem;">Anchor &amp; Arbor</span>
+            <span class="logo-sub">Construction</span>
+          </div>
+        </a>
+        <p style="margin-top:1rem;">Built tough. Built to last. Serving the region with quality craftsmanship since 2004.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="photos.html">Photos</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#decks">Decks</a></li>
+          <li><a href="services.html#docks">Docks</a></li>
+          <li><a href="services.html#concrete">Concrete Work</a></li>
+          <li><a href="services.html#seawalls">Sea Walls</a></li>
+          <li><a href="services.html#demolition">Demolition</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><span class="icon">📞</span> (555) 867-5309</p>
+        <p><span class="icon">✉️</span> info@anchorarborconstruction.com</p>
+        <p><span class="icon">📍</span> 142 Shoreline Drive, Lakeside, FL 32400</p>
+        <p><span class="icon">🕐</span> Mon–Fri: 7am–5pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Anchor &amp; Arbor Construction. All rights reserved.</span>
+      <span><a href="service-area.html">Service Area</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

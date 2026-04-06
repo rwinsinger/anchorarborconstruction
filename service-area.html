@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Area — Anchor &amp; Arbor Construction</title>
+  <meta name="description" content="Anchor &amp; Arbor Construction serves Lake County, Bay County, River County and surrounding areas. Check our full service area coverage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <style>
+    .area-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: var(--navy);
+      /* Placeholder map visual */
+      min-height: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-placeholder {
+      text-align: center;
+      padding: 2rem;
+    }
+    .map-placeholder-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .map-placeholder p { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-bottom: 1rem; }
+    .map-placeholder small { color: rgba(255,255,255,0.4); font-size: 0.8rem; display: block; }
+
+    /* Replace with real embed:
+    .map-embed iframe {
+      width: 100%;
+      height: 480px;
+      border: 0;
+      display: block;
+    } */
+
+    .county-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .county-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--amber);
+    }
+    .county-card h4 { color: var(--navy); margin-bottom: 0.6rem; font-size: 1rem; }
+    .county-city-list {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+    }
+
+    .travel-note {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .travel-note-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .travel-note p { color: rgba(255,255,255,0.8); font-size: 0.92rem; margin: 0; }
+    .travel-note strong { color: var(--amber); }
+
+    @media (max-width: 900px) {
+      .area-layout { grid-template-columns: 1fr; }
+      .map-embed { min-height: 320px; }
+      .county-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" class="page-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Anchor &amp; Arbor Construction — Home">
+        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+          <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+          <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6 Q22 3 24 6 Q22 8 20 6Z" fill="#4A7C59"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Anchor &amp; Arbor</span>
+          <span class="logo-sub">Construction</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="photos.html">Photos</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="service-area.html">Service Area</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="service-area.html">Service Area</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav-cta">
+        <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero hero-inner" aria-label="Service area hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1400&q=80');"></div>
+    <div class="hero-content hero-inner">
+      <span class="section-label">Where We Work</span>
+      <h1>Our Service Area</h1>
+      <p>We serve a wide region across multiple counties — from lakefront properties to commercial sites.</p>
+    </div>
+  </section>
+
+  <!-- ===== MAP + COVERAGE ===== -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="area-layout">
+
+        <!-- Map -->
+        <div>
+          <span class="section-label">Coverage Map</span>
+          <h2 class="section-title" style="color:var(--navy);">We Come to You</h2>
+          <div class="divider"></div>
+          <div class="map-embed">
+            <!--
+              LIVE DEPLOYMENT: Replace this placeholder with a Google Maps embed:
+              <iframe
+                src="https://www.google.com/maps/embed?pb=YOUR_EMBED_PARAMS"
+                width="100%" height="480" style="border:0;" allowfullscreen="" loading="lazy">
+              </iframe>
+            -->
+            <div class="map-placeholder">
+              <div class="map-placeholder-icon">📍</div>
+              <h3 style="color:var(--white); margin-bottom:0.5rem;">Lake, Bay &amp; River Counties</h3>
+              <p>Central to Lakeside, FL — serving a 60-mile radius</p>
+              <small>Replace with Google Maps embed for live deployment</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- County list -->
+        <div>
+          <span class="section-label">Serving These Areas</span>
+          <h2 class="section-title" style="color:var(--navy);">Counties &amp; Communities</h2>
+          <div class="divider"></div>
+          <p>We maintain crews throughout the region so we can respond quickly and keep your project on schedule. Here are the primary areas we serve:</p>
+
+          <div class="county-cards">
+            <div class="county-card">
+              <h4>Lake County</h4>
+              <div class="county-city-list">
+                Lakeside · Mount Dora<br>
+                Tavares · Eustis<br>
+                Clermont · Groveland<br>
+                Minneola · Howey
+              </div>
+            </div>
+            <div class="county-card">
+              <h4>Bay County</h4>
+              <div class="county-city-list">
+                Panama City · Lynn Haven<br>
+                Callaway · Parker<br>
+                Springfield · Youngstown<br>
+                Southport · Millville
+              </div>
+            </div>
+            <div class="county-card">
+              <h4>River County</h4>
+              <div class="county-city-list">
+                Riverside · Crystal Springs<br>
+                Waterford · Millbrook<br>
+                Harborview · Inlet Shores<br>
+                Pine Bluff · Cedar Cove
+              </div>
+            </div>
+            <div class="county-card">
+              <h4>Adjacent Areas</h4>
+              <div class="county-city-list">
+                North Shore County<br>
+                West Timber County<br>
+                Gulf Point County<br>
+                Inland Lake District
+              </div>
+            </div>
+          </div>
+
+          <div class="travel-note">
+            <div class="travel-note-icon">🚚</div>
+            <p><strong>Larger projects:</strong> We're willing to travel beyond our standard service area for substantial commercial demolition, large dock projects, or major sea wall installations. <a href="contact.html" style="color:var(--amber); font-weight:700;">Contact us</a> to discuss your project location.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOT SURE STRIP ===== -->
+  <section style="background:var(--off-white); padding:3.5rem 1.5rem; text-align:center;">
+    <div class="container">
+      <h3 style="color:var(--navy); margin-bottom:0.75rem;">Not Sure If We Cover Your Area?</h3>
+      <p style="max-width:520px; margin:0 auto 1.75rem;">Just ask — we'd rather have the conversation than have you wonder. Call us or fill out the contact form and tell us where you're located.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-primary">Send Us a Message</a>
+        <a href="tel:5558675309" class="btn btn-dark">📞 Call Us Directly</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo logo" aria-label="Home">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#1A2B3C" stroke="#C8832A" stroke-width="1.5"/>
+            <line x1="22" y1="10" x2="22" y2="34" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="3" fill="#C8832A"/>
+            <path d="M14 28 Q22 34 30 28" stroke="#C8832A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#C8832A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8 Q22 4 26 8" stroke="#4A7C59" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text" style="margin-left:0.6rem;">
+            <span class="logo-name" style="font-size:1rem;">Anchor &amp; Arbor</span>
+            <span class="logo-sub">Construction</span>
+          </div>
+        </a>
+        <p style="margin-top:1rem;">Built tough. Built to last. Serving the region with quality craftsmanship since 2004.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="photos.html">Photos</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#decks">Decks</a></li>
+          <li><a href="services.html#docks">Docks</a></li>
+          <li><a href="services.html#concrete">Concrete Work</a></li>
+          <li><a href="services.html#seawalls">Sea Walls</a></li>
+          <li><a href="services.html#demolition">Demolition</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><span class="icon">📞</span> (555) 867-5309</p>
+        <p><span class="icon">✉️</span> info@anchorarborconstruction.com</p>
+        <p><span class="icon">📍</span> 142 Shoreline Drive, Lakeside, FL 32400</p>
+        <p><span class="icon">🕐</span> Mon–Fri: 7am–5pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Anchor &amp; Arbor Construction. All rights reserved.</span>
+      <span><a href="service-area.html">Service Area</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>
